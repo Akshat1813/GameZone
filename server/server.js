@@ -29,7 +29,11 @@ const __dirname = path.dirname(__filename);
 
 const PORT = process.env.PORT || 5000;
 
-app.use(cors());
+app.use(
+  cors({
+    origin: process.env.CLIENT_URL,
+  }),
+);
 
 // Cashfree webhook must receive the original raw request body.
 // Register this route before express.json().
