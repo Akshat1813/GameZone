@@ -1,0 +1,312 @@
+
+/* =========================================
+   FOOD ORDER CARD
+========================================= */
+
+.admin-food-orders-card {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid #272c2e;
+  border-radius: 7px;
+  background: #141719;
+  color: #f5f5f5;
+  font-family: "DM Sans", sans-serif;
+}
+
+/* Card Header */
+
+.admin-food-orders-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #272c2e;
+}
+
+.admin-food-orders-card-eyebrow {
+  margin: 0 0 7px;
+  color: #c7ff39;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.admin-food-orders-card-header h3 {
+  margin: 0;
+  color: #f5f5f5;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1.admin-1;
+}
+
+.admin-food-orders-card-date {
+  margin: 7px 0 0;
+  color: #858d8f;
+  font-size: 11px;
+}
+
+/* Status */
+
+.admin-food-orders-status {
+  flex-shrink: 0;
+  padding: 7px 10px;
+  border: 1px solid #383e40;
+  border-radius: 4px;
+  background: #1b2021;
+  color: #d4d9da;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.admin-5px;
+}
+
+.admin-food-orders-status.admin-status-placed {
+  border-color: #8a7130;
+  background: #302819;
+  color: #f0ca68;
+}
+
+.admin-food-orders-status.admin-status-accepted {
+  border-color: #386c83;
+  background: #1c2b32;
+  color: #8bd7f5;
+}
+
+.admin-food-orders-status.admin-status-preparing {
+  border-color: #886a36;
+  background: #30291d;
+  color: #f3c778;
+}
+
+.admin-food-orders-status.admin-status-ready {
+  border-color: #536b2b;
+  background: #263319;
+  color: #c7ff39;
+}
+
+.admin-food-orders-status.admin-status-delivered {
+  border-color: #536b2b;
+  background: #263319;
+  color: #c7ff39;
+}
+
+.admin-food-orders-status.admin-status-cancelled {
+  border-color: #733d3d;
+  background: #321e1e;
+  color: #ff9999;
+}
+
+/* Customer Details */
+
+.admin-food-orders-customer {
+  display: grid;
+  gap: 9px;
+  padding: 18px 0;
+  border-bottom: 1px solid #272c2e;
+}
+
+.admin-food-orders-customer p {
+  margin: 0;
+  color: #aeb5b6;
+  font-size: 12px;
+  line-height: 1.admin-6;
+  overflow-wrap: anywhere;
+}
+
+.admin-food-orders-customer strong {
+  color: #f5f5f5;
+  font-weight: 700;
+}
+
+/* Ordered Items */
+
+.admin-food-orders-items {
+  padding: 18px 0;
+  border-bottom: 1px solid #272c2e;
+}
+
+.admin-food-orders-items h4 {
+  margin: 0 0 14px;
+  color: #f5f5f5;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.admin-food-orders-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 0;
+  border-bottom: 1px solid #222729;
+}
+
+.admin-food-orders-item:last-child {
+  border-bottom: none;
+}
+
+.admin-food-orders-item > div {
+  min-width: 0;
+}
+
+.admin-food-orders-item-name {
+  margin: 0;
+  color: #f0f2f2;
+  font-size: 12px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.admin-food-orders-item-meta {
+  margin: 5px 0 0;
+  color: #858d8f;
+  font-size: 11px;
+}
+
+.admin-food-orders-item > strong {
+  flex-shrink: 0;
+  color: #c7ff39;
+  font-size: 12px;
+}
+
+/* Notes */
+
+.admin-food-orders-notes {
+  margin-top: 17px;
+  padding: 12px 14px;
+  border: 1px solid #303638;
+  border-radius: 4px;
+  background: #191e20;
+}
+
+.admin-food-orders-notes strong {
+  color: #c7ff39;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.admin-food-orders-notes p {
+  margin: 7px 0 0;
+  color: #b5bcbc;
+  font-size: 12px;
+  line-height: 1.admin-7;
+  overflow-wrap: anywhere;
+}
+
+/* Totals and Payment */
+
+.admin-food-orders-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid #272c2e;
+  color: #aeb5b6;
+  font-size: 12px;
+}
+
+.admin-food-orders-total strong {
+  color: #f5f5f5;
+  font-size: 13px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.admin-food-orders-total:first-of-type strong {
+  color: #c7ff39;
+}
+
+/* Actions */
+
+.admin-food-orders-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 19px;
+}
+
+.admin-food-orders-action-button {
+  min-height: 39px;
+  padding: 0 14px;
+  border: 1px solid #383e40;
+  border-radius: 4px;
+  background: #1b2021;
+  color: #e5e9e9;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.admin-5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease,
+    color 180ms ease;
+}
+
+.admin-food-orders-action-button.admin-primary {
+  border-color: #c7ff39;
+  background: #c7ff39;
+  color: #10130b;
+}
+
+.admin-food-orders-action-button.admin-primary:hover {
+  border-color: #d9ff7c;
+  background: #d9ff7c;
+}
+
+.admin-food-orders-action-button.admin-danger {
+  border-color: #733d3d;
+  background: #321e1e;
+  color: #ff9999;
+}
+
+.admin-food-orders-action-button.admin-danger:hover {
+  border-color: #ff7777;
+  background: #472323;
+}
+
+.admin-food-orders-action-button:disabled {
+  opacity: 0.admin-55;
+  cursor: not-allowed;
+}
+
+/* Muted Text */
+
+.admin-food-orders-muted {
+  margin: 0;
+  color: #858d8f;
+  font-size: 11px;
+  line-height: 1.admin-6;
+}
+
+/* Responsive */
+
+@media (max-width: 520px) {
+  .admin-food-orders-card {
+    padding: 17px;
+  }
+
+  .admin-food-orders-card-header h3 {
+    font-size: 24px;
+  }
+
+  .admin-food-orders-status {
+    padding: 6px 8px;
+    font-size: 9px;
+  }
+
+  .admin-food-orders-actions {
+    flex-direction: column;
+  }
+
+  .admin-food-orders-action-button {
+    width: 100%;
+  }
+}

@@ -1,0 +1,437 @@
+
+/* GAMING SESSION HISTORY */
+
+.account-session-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.account-session-card {
+  padding: 23px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--panel);
+  transition: border-color 0.2s ease;
+}
+
+.account-session-card:hover {
+  border-color: #596444;
+}
+
+.account-session-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.account-session-reference {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.account-session-header h3 {
+  margin: 6px 0 0;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 25px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.account-session-status {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 27px;
+  padding: 0 11px;
+  border: 1px solid #3b4142;
+  border-radius: 3px;
+  background: var(--panel-light);
+  color: #c3c8c8;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.account-session-status-active {
+  border-color: #596444;
+  background: #202719;
+  color: var(--accent);
+}
+
+.account-session-status-pending {
+  border-color: #66552c;
+  background: #292317;
+  color: #f5cb69;
+}
+
+.account-session-status-completed {
+  border-color: #365b47;
+  background: #17251d;
+  color: #8de0aa;
+}
+
+.account-session-status-cancelled,
+.account-session-status-no-show {
+  border-color: #653737;
+  background: #281919;
+  color: #ff9292;
+}
+
+.account-session-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px 25px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.account-session-details > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.account-session-details span {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.account-session-details strong {
+  overflow-wrap: anywhere;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.account-active-session {
+  margin-top: 20px;
+  padding: 12px 15px;
+  border-left: 3px solid var(--accent);
+  background: #1b2412;
+  color: var(--accent);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* ACTIVE SESSION TIMER */
+
+.account-active-session {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.account-active-session-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.account-active-session-info strong {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.account-active-session-info span {
+  color: #aeb69e;
+  font-size: 10px;
+}
+
+.account-session-timer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.account-session-timer span {
+  color: #aeb69e;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.account-session-timer strong {
+  color: var(--accent);
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+/* OVERTIME STATE */
+
+.account-active-session-overtime {
+  border-left-color: #ff7777;
+  background: #291b1b;
+}
+
+.account-active-session-overtime .account-active-session-info strong,
+.account-active-session-overtime .account-session-timer strong {
+  color: #ff9292;
+}
+
+.account-active-session-overtime .account-active-session-info span,
+.account-active-session-overtime .account-session-timer span {
+  color: #d6a3a3;
+}
+
+/* EMPTY, LOADING AND ERROR STATES */
+
+.account-message {
+  padding: 35px 25px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--panel);
+  text-align: center;
+}
+
+.account-message h3 {
+  margin: 0 0 10px;
+  color: var(--text);
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 28px;
+  text-transform: uppercase;
+}
+
+.account-message p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.account-error p {
+  color: #ff9292;
+}
+
+.account-error button {
+  min-height: 40px;
+  margin-top: 17px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--accent);
+  color: #111;
+  font-size: 11px;
+  font-weight: 800;
+  transition: background 0.2s;
+}
+
+.account-error button:hover {
+  background: #d8ff72;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .account-session-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .account-session-card {
+    padding: 18px;
+  }
+
+  .account-session-details {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .account-session-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .account-active-session {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.account-session-timer {
+  align-items: flex-start;
+}
+
+.account-session-timer strong {
+  font-size: 27px;
+}
+}
+
+/* BOOKING ACTIONS */
+
+.account-booking-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.account-booking-button {
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--accent);
+  color: #111;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.account-booking-button:hover {
+  background: #d8ff72;
+}
+
+.account-booking-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.account-booking-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* CANCEL BUTTON */
+
+.account-booking-button-danger {
+  border: 1px solid #653737;
+  background: #281919;
+  color: #ff9292;
+}
+
+.account-booking-button-danger:hover {
+  border-color: #ff9292;
+  background: #3a2020;
+  color: #ffb0b0;
+}
+
+/* SECONDARY BUTTON */
+
+.account-booking-button-secondary {
+  border: 1px solid var(--border);
+  background: var(--panel-light);
+  color: var(--text);
+}
+
+.account-booking-button-secondary:hover {
+  border-color: var(--accent);
+  background: var(--panel-light);
+  color: var(--accent);
+}
+
+/* BOOK FOOD BUTTON */
+
+.food-order-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.food-order-button {
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--accent);
+  color: #111;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.food-order-button:hover {
+  background: #d8ff72;
+}
+
+.food-order-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.food-order-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* RESCHEDULE FORM */
+
+.account-reschedule-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--panel-light);
+}
+
+.account-reschedule-form input {
+  min-height: 40px;
+  padding: 0 11px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  outline: none;
+  background: var(--panel);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.account-reschedule-form input:focus {
+  border-color: var(--accent);
+}
+
+.account-reschedule-form input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* BOOKING FEEDBACK */
+
+.account-booking-feedback {
+  margin: 14px 0 0;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.account-booking-feedback-success {
+  color: var(--accent);
+}
+
+.account-booking-feedback-error {
+  color: #ff9292;
+}

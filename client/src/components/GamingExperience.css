@@ -1,0 +1,185 @@
+
+.gaming-experience-section {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 65px 6% 75px;
+  border-top: 1px solid var(--border);
+}
+
+.gaming-experience-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 25px;
+  margin-bottom: 32px;
+}
+
+.gaming-experience-heading .eyebrow {
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.gaming-experience-heading h2 {
+  margin: 12px 0 8px;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(40px, 5vw, 58px);
+  font-weight: 900;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.gaming-experience-heading h2 span {
+  color: var(--accent);
+}
+
+.gaming-experience-heading p {
+  max-width: 500px;
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.gaming-experience-heading .primary-button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 45px;
+  padding: 0 18px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: var(--accent);
+  color: #10120e;
+  font-size: 10px;
+  font-weight: 800;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+}
+
+.gaming-experience-heading .primary-button:hover {
+  background: #dcff86;
+  transform: translateY(-2px);
+}
+
+.gaming-experience-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.gaming-experience-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--panel);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.gaming-experience-card:hover {
+  border-color: #718344;
+  transform: translateY(-4px);
+}
+
+.gaming-experience-image {
+  position: relative;
+  height: 210px;
+  overflow: hidden;
+  background: var(--panel-light);
+}
+
+.gaming-experience-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.gaming-experience-card:hover .gaming-experience-image img {
+  transform: scale(1.06);
+}
+
+.gaming-experience-image > span {
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  background: var(--accent);
+  color: #111;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.gaming-experience-card-content {
+  padding: 20px;
+}
+
+.gaming-experience-card-content h3 {
+  margin: 0 0 9px;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.gaming-experience-card-content p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .gaming-experience-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gaming-experience-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .gaming-experience-card:last-child .gaming-experience-image {
+    height: 260px;
+  }
+}
+
+@media (max-width: 600px) {
+  .gaming-experience-section {
+    padding: 48px 5% 55px;
+  }
+
+  .gaming-experience-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .gaming-experience-heading h2 {
+    font-size: 43px;
+  }
+
+  .gaming-experience-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .gaming-experience-card:last-child {
+    grid-column: auto;
+  }
+
+  .gaming-experience-image,
+  .gaming-experience-card:last-child .gaming-experience-image {
+    height: 220px;
+  }
+}

@@ -1,0 +1,358 @@
+
+/* ================================
+   STATIONS PAGE
+================================ */
+
+.stations-page {
+  width: 100%;
+  min-height: 70vh;
+  padding-bottom: 80px;
+}
+
+.stations-page-header {
+  max-width: 1280px;
+  margin: 0 auto 20px;
+  padding: 55px 6% 45px;
+  border-bottom: 1px solid var(--border);
+}
+
+.stations-eyebrow {
+  margin: 0 0 14px;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.stations-page-header h1 {
+  margin: 12px 0 7px;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(40px, 5vw, 56px);
+  font-weight: 900;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.stations-page-header > p:last-child {
+  max-width: 600px;
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* STATIONS GRID */
+
+.stations-grid {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px 6% 30px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+/* STATION CARD */
+
+.station-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--panel);
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.station-card:hover {
+  transform: translateY(-3px);
+  border-color: #596444;
+}
+
+.station-card-image {
+  position: relative;
+  height: 210px;
+  overflow: hidden;
+  background: #202424;
+}
+
+.station-card-image > img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.station-card:hover .station-card-image > img {
+  transform: scale(1.045);
+}
+
+/* PLATFORM BADGE */
+
+.station-platform-badges {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.station-platform-badge,
+.station-unavailable-badge {
+  padding: 7px 9px;
+  border-radius: 3px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.station-platform-badge {
+  background: var(--accent);
+  color: #10120e;
+}
+
+.station-unavailable-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  max-width: calc(100% - 100px);
+  background: #171a1bed;
+  color: #ffaaaa;
+  text-align: center;
+}
+
+/* IMAGE PLACEHOLDER */
+
+.station-image-placeholder {
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background:
+    radial-gradient(ellipse at center, #29371a 0, transparent 70%),
+    #141719;
+  text-align: center;
+}
+
+.station-image-placeholder > span {
+  color: var(--accent);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.station-image-placeholder > strong {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+/* CARD CONTENT */
+
+.station-card-content {
+  padding: 19px;
+}
+
+.station-card-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.station-card-title-row h2 {
+  margin: 0;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.station-rating {
+  flex-shrink: 0;
+  padding: 5px 7px;
+  border: 1px solid #3b442e;
+  border-radius: 4px;
+  background: #20271a;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* STATION DETAILS */
+
+.station-details {
+  display: grid;
+  gap: 11px;
+  padding: 17px 0;
+  margin-top: 15px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.station-details > p {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.station-details > p > span {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+
+.station-details > p > strong {
+  color: #e6e9e9;
+  font-weight: 700;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* EXPLORE GAMES BUTTON */
+
+.station-book-button {
+  width: 100%;
+  min-height: 43px;
+  margin-top: 17px;
+  padding: 0 14px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: var(--accent);
+  color: #10120e;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.station-book-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: #dcff86;
+  border-color: #dcff86;
+}
+
+.station-book-button:disabled {
+  border-color: #363c3d;
+  background: #242829;
+  color: #8b9192;
+  cursor: not-allowed;
+}
+
+/* LOADING, EMPTY AND ERROR STATES */
+
+.stations-message {
+  max-width: 1160px;
+  margin: 25px auto;
+  padding: 40px 24px;
+  border: 1px dashed #343a3b;
+  border-radius: 7px;
+  background: #141719;
+  color: var(--muted);
+  text-align: center;
+}
+
+.stations-message h2 {
+  margin: 0 0 10px;
+  color: var(--text);
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 30px;
+  text-transform: uppercase;
+}
+
+.stations-message p {
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.stations-message button {
+  min-height: 42px;
+  margin-top: 10px;
+  padding: 0 18px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 900;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.stations-message button:hover {
+  background: var(--accent);
+  color: #10120e;
+}
+
+.stations-error {
+  border-color: #713d3d;
+  color: #ffaaaa;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+  .stations-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .stations-page {
+    padding-bottom: 55px;
+  }
+
+  .stations-page-header {
+    padding: 45px 5% 32px;
+  }
+
+  .stations-page-header h1 {
+    font-size: 43px;
+  }
+
+  .stations-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+    padding: 25px 5%;
+  }
+
+  .station-card-image {
+    height: 230px;
+  }
+
+  .station-card-content {
+    padding: 17px;
+  }
+
+  .stations-message {
+    margin: 20px 5%;
+    padding: 30px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .station-card,
+  .station-card-image > img,
+  .station-book-button {
+    transition: none;
+  }
+}

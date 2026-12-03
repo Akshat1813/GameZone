@@ -1,0 +1,49 @@
+
+/* =========================================
+   FOOD ORDER FILTERS
+========================================= */
+
+.admin-food-orders-filter-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 20px;
+}
+
+.admin-food-orders-filter-button {
+  min-height: 37px;
+  padding: 0 15px;
+  border: 1px solid #383e40;
+  border-radius: 4px;
+  background: #191d1e;
+  color: #c4c9ca;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 180ms ease, color 180ms ease,
+    background 180ms ease;
+}
+
+.admin-food-orders-filter-button:hover {
+  border-color: #c7ff39;
+  color: #c7ff39;
+}
+
+.admin-food-orders-filter-button.active {
+  border-color: #c7ff39;
+  background: #263319;
+  color: #c7ff39;
+}
+
+/* Responsive Layout */
+
+@media (max-width: 520px) {
+  .admin-food-orders-filter-list {
+    gap: 8px;
+  }
+
+  .admin-food-orders-filter-button {
+    flex: 1;
+  }
+}

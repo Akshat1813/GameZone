@@ -1,0 +1,113 @@
+/* =========================================
+   FOOD CHECKOUT
+========================================= */
+
+.food-checkout {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.food-checkout-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.food-checkout-notes label {
+  color: #f5f7f2;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.food-checkout-notes label span {
+  color: #a0a79d;
+  font-weight: 400;
+}
+
+.food-checkout-notes textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid rgba(163, 230, 53, 0.22);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.035);
+  color: #f5f7f2;
+  font: inherit;
+  font-size: 0.9rem;
+  resize: vertical;
+}
+
+.food-checkout-notes textarea:focus {
+  outline: 2px solid rgba(163, 230, 53, 0.6);
+  outline-offset: 2px;
+}
+
+.food-checkout-notes textarea::placeholder {
+  color: #858d81;
+}
+
+.food-checkout-error {
+  margin: 0;
+  color: #ff8585;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.food-checkout button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+
+/* =========================================
+   FOOD CHECKOUT PAYMENT METHOD
+========================================= */
+
+.food-checkout-payment {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.food-checkout-payment > label {
+  color: #f5f7f2;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.food-checkout-payment-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.food-checkout-payment-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px;
+  border: 1px solid rgba(163, 230, 53, 0.22);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.035);
+  color: #f5f7f2;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.food-checkout-payment-option:has(input:checked) {
+  border-color: #c7ff39;
+  background: rgba(199, 255, 57, 0.08);
+}
+
+.food-checkout-payment-option input {
+  accent-color: #c7ff39;
+  margin: 0;
+}
+
+.food-checkout-payment-option:has(input:disabled) {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

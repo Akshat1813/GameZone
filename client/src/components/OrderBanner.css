@@ -1,0 +1,91 @@
+
+/* =========================================
+   ORDER BANNER
+========================================= */
+
+.order-banner {
+  max-width: 1120px;
+  margin: 0 auto 80px;
+  padding: 35px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  border: 1px solid #333b2b;
+  border-radius: 7px;
+  background:
+    radial-gradient(ellipse at 90% 20%, #29371a 0, transparent 50%),
+    #141816;
+}
+
+.order-banner h2 {
+  max-width: 600px;
+  margin: 10px 0;
+  font-size: 32px;
+  line-height: 1.05;
+}
+
+.order-banner p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* View my cart button */
+
+.order-banner > .primary-button {
+  flex-shrink: 0;
+  min-height: 47px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 0 22px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: var(--accent);
+  color: #10120e;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.order-banner > .primary-button:hover {
+  background: #dcff86;
+  border-color: #dcff86;
+  transform: translateY(-2px);
+}
+
+.order-banner > .primary-button span {
+  font-size: 17px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 950px) {
+  .order-banner {
+    margin-right: 6%;
+    margin-left: 6%;
+  }
+}
+
+@media (max-width: 650px) {
+  .order-banner {
+    align-items: flex-start;
+    flex-direction: column;
+    margin: 0 5% 55px;
+    padding: 26px 22px;
+  }
+
+  .order-banner h2 {
+    font-size: 29px;
+  }
+
+  .order-banner > .primary-button {
+    width: 100%;
+  }
+}

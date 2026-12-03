@@ -1,0 +1,183 @@
+
+/* =========================================
+   FOOD CARD
+========================================= */
+
+.food-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #272c2d;
+  border-radius: 6px;
+  background: var(--panel);
+  transition:
+    transform 0.2s,
+    border-color 0.2s;
+}
+
+.food-card:hover {
+  transform: translateY(-4px);
+  border-color: #596444;
+}
+
+.food-image-wrap {
+  position: relative;
+  height: 190px;
+  overflow: hidden;
+  background: #202424;
+}
+
+.food-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.35s;
+}
+
+.food-card:hover .food-image {
+  transform: scale(1.045);
+}
+
+.food-category {
+  position: absolute;
+  padding: 7px 9px;
+  border-radius: 3px;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+}
+
+.food-category {
+  right: 12px;
+  bottom: 12px;
+  background: #101313df;
+  color: white;
+}
+
+.food-card-body {
+  padding: 17px;
+}
+
+.food-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 10px;
+}
+
+.food-title-row h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.food-price {
+  flex-shrink: 0;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.food-card-body > p {
+  min-height: 39px;
+  margin: 9px 0 16px;
+  color: #9da2a3;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.food-card-footer {
+  min-height: 37px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid #292e30;
+}
+
+.veg-indicator {
+  width: 15px;
+  height: 15px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #6dd18a;
+  border-radius: 2px;
+}
+
+.veg-indicator > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #6dd18a;
+}
+
+.add-button {
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 12px;
+  border: 1px solid #4c5e2d;
+  border-radius: 4px;
+  background: #20271a;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 800;
+  transition: background 0.2s;
+}
+
+.add-button:hover {
+  background: #303c22;
+}
+
+.add-button > span {
+  font-size: 16px;
+}
+
+.quantity-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 34px;
+  padding: 0 5px;
+  border: 1px solid #485532;
+  border-radius: 4px;
+  background: #1c2217;
+}
+
+.quantity-control button {
+  width: 24px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: 19px;
+}
+
+.quantity-control > span {
+  min-width: 10px;
+  color: white;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+  .food-image-wrap {
+    height: 225px;
+  }
+
+  .food-card-body {
+    padding: 16px;
+  }
+
+  .food-card-body > p {
+    min-height: auto;
+  }
+}
