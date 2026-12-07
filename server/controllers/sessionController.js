@@ -191,13 +191,19 @@ export const getAllSessions = async (req, res) => {
 
 export const getSessionById = async (req, res) => {
   try {
-    const session = await getSessionByIdService(req.params.sessionId);
+    const session = await getSessionByIdService(
+      req.params.sessionId,
+      req.user._id,
+      req.user.role,
+    );
     res.status(200).json({
       message: "Session fetched successfully",
       data: session,
     });
   } catch (error) {
-    res.status(400).json({ message: error.message });
+    const statusCode = error.message === "Session not found" ? 404 : 400;
+
+    res.status(statusCode).json({ message: error.message });
   }
 };
 

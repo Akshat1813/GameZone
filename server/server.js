@@ -16,6 +16,7 @@ import platformRoutes from "./routes/platformRoutes.js";
 import cashfreePaymentRoutes from "./routes/cashfreePaymentRoutes.js";
 import { startSessionReminderScheduler } from "./services/sessionReminderService.js";
 import foodCashfreePaymentRoutes from "./routes/foodCashfreePaymentRoutes.js";
+import aiRoutes from "./routes/aiRoutes.js";
 
 import { handleCashfreeWebhook } from "./controllers/cashfreeWebhookController.js";
 
@@ -36,7 +37,7 @@ app.use(
 );
 
 // Cashfree webhook must receive the original raw request body.
-// Register this route before express.json().
+
 app.post(
   "/api/payments/cashfree/webhook",
   express.raw({ type: "application/json" }),
@@ -50,6 +51,7 @@ app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 // API routes.
 app.use("/api/auth", authRoutes);
+app.use("/api/ai", aiRoutes);
 app.use("/api/games", gameRoutes);
 app.use("/api/platforms", platformRoutes);
 app.use("/api/stations", stationRouters);

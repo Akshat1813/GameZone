@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { apiRequest } from "../api/api.js";
 import { createCashfreeOrder } from "../api/cashfreeApi.js";
@@ -8,6 +8,22 @@ import BookingSuccessModal from "../components/BookingSuccessModal.jsx";
 
 function getGamePlatforms(game) {
   return game.platforms || [];
+}
+
+function formatDateTimeLocal(value) {
+  if (!value) return "";
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    return "";
+  }
+
+  const localDate = new Date(
+    date.getTime() - date.getTimezoneOffset() * 60 * 1000,
+  );
+
+  return localDate.toISOString().slice(0, 16);
 }
 
 function getCompatibleStationsForGame(game, stations) {
@@ -41,6 +57,8 @@ function getCompatibleStationsForGame(game, stations) {
 }
 function BookingPage() {
   const [searchParams] = useSearchParams();
+  const bookingSubmitButtonRef = useRef(null);
+  const shouldScrollToSubmitRef = useRef(false);
 
   const [games, setGames] = useState([]);
   const [stations, setStations] = useState([]);
@@ -79,16 +97,88 @@ function BookingPage() {
           throw new Error("Unable to load gaming stations.");
         }
 
-        if (!ignore) {
-          setGames(gamesResponse);
-          setStations(stationsResponse);
+        if (ignore) return;
 
-          const availableGames = gamesResponse.filter((game) => game.available);
+        setGames(gamesResponse);
+        setStations(stationsResponse);
 
+        const availableGames = gamesResponse.filter((game) => game.available);
+
+        // Check whether the customer arrived from the AI assistant.
+        const savedDraft = sessionStorage.getItem("gamezone-ai-booking-draft");
+
+        let aiDraftApplied = false;
+
+        if (savedDraft) {
+          try {
+            const draft = JSON.parse(savedDraft);
+
+            const gameId = String(draft.game?.id || "");
+            const stationId = String(draft.station?.id || "");
+
+            const matchingGame = availableGames.find(
+              (game) => String(game._id) === gameId,
+            );
+
+            const matchingStation = stationsResponse.find(
+              (station) => String(station._id) === stationId,
+            );
+
+            if (matchingGame && matchingStation) {
+              const compatibleStations = getCompatibleStationsForGame(
+                matchingGame,
+                stationsResponse,
+              );
+
+              const isCompatible = compatibleStations.some(
+                (station) => String(station._id) === stationId,
+              );
+
+              if (isCompatible) {
+                setSelectedGame(gameId);
+                setSelectedStation(stationId);
+                setScheduledDate(formatDateTimeLocal(draft.scheduledDate));
+                setDurationInMinutes(Number(draft.durationInMinutes) || 60);
+                setExtraControllers(Number(draft.extraControllers) || 0);
+                setSelectedAccessories(
+                  Array.isArray(draft.accessories) ? draft.accessories : [],
+                );
+                setNotes(draft.notes || "");
+                setPaymentMode(
+                  draft.paymentMode === "Online" ? "Online" : "At Lounge",
+                );
+
+                setError("");
+                aiDraftApplied = true;
+                shouldScrollToSubmitRef.current = true;
+              } else {
+                setError(
+                  "The selected station is no longer compatible with this game. Please select another station.",
+                );
+              }
+            } else {
+              setError(
+                "Some booking details are no longer available. Please review your booking.",
+              );
+            }
+          } catch (draftError) {
+            console.error("Unable to apply AI booking draft:", draftError);
+
+            setError(
+              "Unable to load the AI booking details. Please enter them manually.",
+            );
+          } finally {
+            sessionStorage.removeItem("gamezone-ai-booking-draft");
+          }
+        }
+
+        // Use the existing random defaults only when no valid
+        // AI booking draft was applied.
+        if (!aiDraftApplied) {
           const requestedGameId = searchParams.get("game");
 
           const requestedGame = availableGames.find(
-            (game) => game._id === requestedGameId,
+            (game) => String(game._id) === requestedGameId,
           );
 
           const initialGame =
@@ -126,6 +216,25 @@ function BookingPage() {
       ignore = true;
     };
   }, [searchParams]);
+
+  // Automatically scroll to the submit button after applying
+  // a valid booking draft received from the AI assistant.
+  useEffect(() => {
+    if (loading || !shouldScrollToSubmitRef.current) {
+      return;
+    }
+
+    if (!selectedGame || !selectedStation || !scheduledDate) {
+      return;
+    }
+
+    bookingSubmitButtonRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "center",
+    });
+
+    shouldScrollToSubmitRef.current = false;
+  }, [loading, selectedGame, selectedStation, scheduledDate]);
 
   const selectedGameData = useMemo(
     () => games.find((game) => game._id === selectedGame),
@@ -1040,6 +1149,7 @@ function BookingPage() {
           </section>
 
           <button
+            ref={bookingSubmitButtonRef}
             type="submit"
             className="booking-submit-button"
             disabled={

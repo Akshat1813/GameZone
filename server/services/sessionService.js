@@ -12,6 +12,140 @@ import FoodOrder from "../models/FoodOrder.js";
 import Platform from "../models/Platform.js";
 import PaymentAttempt from "../models/PaymentAttempt.js";
 
+const hasStationBookingConflict = async ({
+  stationId,
+  requestedStart,
+  requestedEnd,
+  mongoSession = null,
+}) => {
+  const sessionQuery = Session.find({
+    station: stationId,
+    sessionStatus: {
+      $in: ["Pending", "Active"],
+    },
+    $or: [
+      { scheduledDate: { $lt: requestedEnd } },
+      { actualStartTime: { $lt: requestedEnd } },
+    ],
+  }).select("scheduledDate actualStartTime durationInMinutes sessionStatus");
+
+  const paymentAttemptQuery = PaymentAttempt.find({
+    station: stationId,
+    status: "Pending",
+    expiresAt: { $gt: new Date() },
+    scheduledDate: { $lt: requestedEnd },
+  }).select("scheduledDate durationInMinutes");
+
+  if (mongoSession) {
+    sessionQuery.session(mongoSession);
+    paymentAttemptQuery.session(mongoSession);
+  }
+
+  const [existingSessions, existingPaymentAttempts] = await Promise.all([
+    sessionQuery,
+    paymentAttemptQuery,
+  ]);
+
+  const hasSessionConflict = existingSessions.some((existingSession) => {
+    const existingStart =
+      existingSession.sessionStatus === "Active" &&
+      existingSession.actualStartTime
+        ? new Date(existingSession.actualStartTime)
+        : new Date(existingSession.scheduledDate);
+
+    const existingEnd = new Date(
+      existingStart.getTime() + existingSession.durationInMinutes * 60 * 1000,
+    );
+
+    return existingStart < requestedEnd && existingEnd > requestedStart;
+  });
+
+  const hasPaymentAttemptConflict = existingPaymentAttempts.some((attempt) => {
+    const attemptStart = new Date(attempt.scheduledDate);
+
+    const attemptEnd = new Date(
+      attemptStart.getTime() + attempt.durationInMinutes * 60 * 1000,
+    );
+
+    return attemptStart < requestedEnd && attemptEnd > requestedStart;
+  });
+
+  return hasSessionConflict || hasPaymentAttemptConflict;
+};
+
+export const checkStationAvailabilityService = async ({
+  stationId,
+  scheduledDate,
+  durationInMinutes,
+}) => {
+  if (!stationId) {
+    throw new Error("Station is required");
+  }
+
+  if (
+    typeof scheduledDate !== "string" ||
+    !/^\d{4}-\d{2}-\d{2}T/.test(scheduledDate)
+  ) {
+    throw new Error("Invalid scheduled date");
+  }
+
+  const requestedStart = new Date(scheduledDate);
+
+  if (Number.isNaN(requestedStart.getTime())) {
+    throw new Error("Invalid scheduled date");
+  }
+
+  if (requestedStart <= new Date()) {
+    throw new Error("Scheduled date must be in the future");
+  }
+
+  if (
+    !Number.isInteger(durationInMinutes) ||
+    durationInMinutes < 30 ||
+    durationInMinutes > 360 ||
+    durationInMinutes % 30 !== 0
+  ) {
+    throw new Error("Invalid session duration");
+  }
+
+  const station = await Station.findById(stationId).select(
+    "name stationNumber status",
+  );
+
+  if (!station) {
+    throw new Error("Station not found");
+  }
+
+  if (["Inactive", "Maintenance"].includes(station.status)) {
+    return {
+      available: false,
+      station: station.name || `Station ${station.stationNumber}`,
+      reason:
+        station.status === "Maintenance"
+          ? "This station is currently under maintenance."
+          : "This station is currently inactive.",
+    };
+  }
+
+  const requestedEnd = new Date(
+    requestedStart.getTime() + durationInMinutes * 60 * 1000,
+  );
+
+  const hasConflict = await hasStationBookingConflict({
+    stationId,
+    requestedStart,
+    requestedEnd,
+  });
+
+  return {
+    available: !hasConflict,
+    station: station.name || `Station ${station.stationNumber}`,
+    reason: hasConflict
+      ? "This station is already booked for the selected time slot."
+      : "This station appears to be available for the selected time slot.",
+  };
+};
+
 export const createSessionService = async (sessionData, userId) => {
   const {
     station: stationId,
@@ -120,54 +254,12 @@ export const createSessionService = async (sessionData, userId) => {
       );
     }
 
-    const existingSessions = await Session.find({
-      station: stationId,
-      sessionStatus: {
-        $in: ["Pending", "Active"],
-      },
-      $or: [
-        { scheduledDate: { $lt: requestedEnd } },
-        { actualStartTime: { $lt: requestedEnd } },
-      ],
-    })
-      .select("scheduledDate actualStartTime durationInMinutes sessionStatus")
-      .session(mongoSession);
-
-    const existingPaymentAttempts = await PaymentAttempt.find({
-      station: stationId,
-      status: "Pending",
-      expiresAt: { $gt: new Date() },
-      scheduledDate: { $lt: requestedEnd },
-    })
-      .select("scheduledDate durationInMinutes")
-      .session(mongoSession);
-
-    const hasSessionConflict = existingSessions.some((existingSession) => {
-      const existingStart =
-        existingSession.sessionStatus === "Active" &&
-        existingSession.actualStartTime
-          ? new Date(existingSession.actualStartTime)
-          : new Date(existingSession.scheduledDate);
-
-      const existingEnd = new Date(
-        existingStart.getTime() + existingSession.durationInMinutes * 60 * 1000,
-      );
-
-      return existingStart < requestedEnd && existingEnd > requestedStart;
+    const hasConflict = await hasStationBookingConflict({
+      stationId,
+      requestedStart,
+      requestedEnd,
+      mongoSession,
     });
-
-    const hasPaymentAttemptConflict = existingPaymentAttempts.some(
-      (attempt) => {
-        const attemptStart = new Date(attempt.scheduledDate);
-        const attemptEnd = new Date(
-          attemptStart.getTime() + attempt.durationInMinutes * 60 * 1000,
-        );
-
-        return attemptStart < requestedEnd && attemptEnd > requestedStart;
-      },
-    );
-
-    const hasConflict = hasSessionConflict || hasPaymentAttemptConflict;
 
     if (hasConflict) {
       throw new Error(
@@ -207,6 +299,11 @@ export const createSessionService = async (sessionData, userId) => {
       }
 
       selectedAccessoryNames.add(name);
+
+      // Validate that the selected game supports this accessory.
+      if (!(gameData.supportedAccessories || []).includes(name)) {
+        throw new Error(`${gameData.name} does not support the ${name}.`);
+      }
 
       const availableAccessory = (lockedStation.accessories || []).find(
         (accessory) => accessory.name === name,
@@ -488,54 +585,14 @@ export const createPaymentAttemptService = async (sessionData, userId) => {
       );
     }
 
-    const existingSessions = await Session.find({
-      station: stationId,
-      sessionStatus: {
-        $in: ["Pending", "Active"],
-      },
-      $or: [
-        { scheduledDate: { $lt: requestedEnd } },
-        { actualStartTime: { $lt: requestedEnd } },
-      ],
-    })
-      .select("scheduledDate actualStartTime durationInMinutes sessionStatus")
-      .session(mongoSession);
-
-    const existingPaymentAttempts = await PaymentAttempt.find({
-      station: stationId,
-      status: "Pending",
-      expiresAt: { $gt: new Date() },
-      scheduledDate: { $lt: requestedEnd },
-    })
-      .select("scheduledDate durationInMinutes")
-      .session(mongoSession);
-
-    const hasSessionConflict = existingSessions.some((existingSession) => {
-      const existingStart =
-        existingSession.sessionStatus === "Active" &&
-        existingSession.actualStartTime
-          ? new Date(existingSession.actualStartTime)
-          : new Date(existingSession.scheduledDate);
-
-      const existingEnd = new Date(
-        existingStart.getTime() + existingSession.durationInMinutes * 60 * 1000,
-      );
-
-      return existingStart < requestedEnd && existingEnd > requestedStart;
+    const hasConflict = await hasStationBookingConflict({
+      stationId,
+      requestedStart,
+      requestedEnd,
+      mongoSession,
     });
 
-    const hasPaymentAttemptConflict = existingPaymentAttempts.some(
-      (attempt) => {
-        const attemptStart = new Date(attempt.scheduledDate);
-        const attemptEnd = new Date(
-          attemptStart.getTime() + attempt.durationInMinutes * 60 * 1000,
-        );
-
-        return attemptStart < requestedEnd && attemptEnd > requestedStart;
-      },
-    );
-
-    if (hasSessionConflict || hasPaymentAttemptConflict) {
+    if (hasConflict) {
       throw new Error(
         "This station is already booked for the selected time slot. Please choose another time or station.",
       );
@@ -1121,7 +1178,6 @@ export const extendSessionService = async (
     });
 };
 
-
 export const verifyEndOtpService = async (sessionId, otp, adminId) => {
   const completedSession = await withTransaction(async (mongoSession) => {
     const session = await Session.findById(sessionId).session(mongoSession);
@@ -1280,7 +1336,6 @@ export const verifyEndOtpService = async (sessionId, otp, adminId) => {
       },
     });
 };
-
 
 export const cancelSessionService = async (
   sessionId,
@@ -1633,8 +1688,16 @@ export const cancelMyBookingService = async (sessionId, userId) => {
   });
 };
 
-export const getSessionByIdService = async (sessionId) => {
-  const session = await Session.findById(sessionId)
+export const getSessionByIdService = async (sessionId, userId, userRole) => {
+  const query = { _id: sessionId };
+
+  // Customers can only access their own bookings.
+  // Admins can access bookings belonging to any customer.
+  if (userRole !== "admin") {
+    query.user = userId;
+  }
+
+  const session = await Session.findOne(query)
     .populate("user", "name email phone")
     .populate({
       path: "station",

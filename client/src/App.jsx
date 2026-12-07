@@ -45,6 +45,7 @@ import MyBookingsPage from "./pages/MyBookingsPage.jsx";
 import StationsPage from "./pages/StationsPage.jsx";
 import Platforms from "./components/admin/pages/Platforms.jsx";
 import GameDetailsPage from "./pages/GameDetailsPage.jsx";
+import AIChat from "./components/AIChat.jsx";
 
 function AdminRoute({ user, authLoading }) {
   if (authLoading) {
@@ -502,6 +503,7 @@ function App() {
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        <AIChat user={user} onOpenAuth={() => setAuthOpen(true)} />
       </div>
     );
   }
@@ -648,6 +650,7 @@ function App() {
           onAuthenticated={handleAuthenticated}
         />
       )}
+      <AIChat user={user} onOpenAuth={() => setAuthOpen(true)} />
     </div>
   );
 }
