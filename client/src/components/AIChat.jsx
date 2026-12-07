@@ -45,6 +45,7 @@ function AIChat({ user, onOpenAuth }) {
   const [error, setError] = useState("");
   const [bookingCompleted, setBookingCompleted] = useState(null);
   const [bookingDraft, setBookingDraft] = useState(null);
+  const [conversationId, setConversationId] = useState(null);
   const messagesEndRef = useRef(null);
 
   useEffect(() => {
@@ -55,6 +56,14 @@ function AIChat({ user, onOpenAuth }) {
   }, [messages, sending, bookingDraft, bookingCompleted]);
 
   const isAdmin = user?.role === "admin";
+  function getWelcomeMessage() {
+    return {
+      role: "assistant",
+      text: isAdmin
+        ? "Hello! I'm your GameZone AI assistant. I can help you analyze bookings, revenue, station utilization, food orders, and gaming operations."
+        : "Hey! Welcome to GameZone. I can help you discover games, check station availability, explore our food menu, and assist with bookings.",
+    };
+  }
 
   function handleOpenChat() {
     if (!user) {
@@ -64,16 +73,22 @@ function AIChat({ user, onOpenAuth }) {
 
     setIsOpen(true);
 
-    if (messages.length === 0) {
-      setMessages([
-        {
-          role: "assistant",
-          text: isAdmin
-            ? "Hello! I'm your GameZone AI assistant. I can help you analyze bookings, revenue, station utilization, food orders, and gaming operations."
-            : "Hey! Welcome to GameZone. I can help you discover games, check station availability, explore our food menu, and assist with bookings.",
-        },
-      ]);
+    if (!conversationId) {
+      setConversationId(crypto.randomUUID());
     }
+
+    if (messages.length === 0) {
+      setMessages([getWelcomeMessage()]);
+    }
+  }
+
+  function handleNewChat() {
+    setConversationId(crypto.randomUUID());
+    setMessages([getWelcomeMessage()]);
+    setInput("");
+    setError("");
+    setBookingDraft(null);
+    setBookingCompleted(null);
   }
 
   async function handleSendMessage(event) {
@@ -96,15 +111,22 @@ function AIChat({ user, onOpenAuth }) {
     ]);
 
     try {
-      const result = await sendAIMessage(message);
-      setBookingDraft(result.bookingDraft || null);
+      const result = await sendAIMessage(message, conversationId);
+      const nextBookingDraft = result.bookingDraft || null;
+
+      // Clear any previous booking completion when starting a new booking flow.
+      if (nextBookingDraft) {
+        setBookingCompleted(null);
+      }
+
+      setBookingDraft(nextBookingDraft);
 
       setMessages((current) => [
         ...current,
         {
           role: "assistant",
           text: result.reply || "I couldn't generate a response.",
-          bookingDraft: result.bookingDraft || null,
+          bookingDraft: nextBookingDraft,
         },
       ]);
     } catch (err) {
@@ -191,7 +213,13 @@ function AIChat({ user, onOpenAuth }) {
           onClick={handleOpenChat}
           aria-label="Open GameZone AI assistant"
         >
-          <span className="ai-chat-launcher-icon">✦</span>
+          <span className="ai-chat-launcher-icon">
+            <img
+              src="https://res.cloudinary.com/k0vabrv3/image/upload/v1796658594/GameZone_AI_icon.png"
+              alt="GameZone AI"
+              className="ai-chat-icon-image"
+            />
+          </span>
           <span className="ai-chat-launcher-text">GameZone AI</span>
         </button>
       )}
@@ -200,7 +228,13 @@ function AIChat({ user, onOpenAuth }) {
         <section className="ai-chat-panel" aria-label="GameZone AI assistant">
           <header className="ai-chat-header">
             <div className="ai-chat-header-info">
-              <div className="ai-chat-avatar">G</div>
+              <div className="ai-chat-avatar">
+                <img
+                  src="https://res.cloudinary.com/k0vabrv3/image/upload/v1796658594/GameZone_AI_icon.png"
+                  alt="GameZone AI"
+                  className="ai-chat-icon-image"
+                />
+              </div>
 
               <div>
                 <h2>GAMEZONE AI</h2>
@@ -210,6 +244,16 @@ function AIChat({ user, onOpenAuth }) {
                 </p>
               </div>
             </div>
+
+            <button
+              type="button"
+              className="ai-chat-new"
+              onClick={handleNewChat}
+              disabled={sending || confirming}
+              title="Start a new conversation"
+            >
+              + New Chat
+            </button>
 
             <button
               type="button"

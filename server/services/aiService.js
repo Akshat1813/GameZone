@@ -188,8 +188,68 @@ RESPONSE STYLE:
 - For general questions, answer directly without unnecessarily starting a booking draft.
 `;
 
-const MAX_MESSAGE_LENGTH = 2000;
-const MAX_TOOL_ROUNDS = 4;
+const MAX_MESSAGE_LENGTH = 4000;
+const MAX_TOOL_ROUNDS = 6;
+
+const bookingDraftTools = new Set([
+  "get_my_booking_draft",
+  "start_booking_draft",
+  "update_booking_draft",
+  "clear_booking_draft",
+]);
+
+const MAX_HISTORY_TURNS = 10;
+const CONVERSATION_TTL = 30 * 60 * 1000;
+const MAX_CONVERSATIONS_PER_USER = 5;
+
+const conversations = new Map();
+
+function getConversationKey(userId, conversationId) {
+  return `${userId}:${conversationId}`;
+}
+
+function getConversationHistory(userId, conversationId) {
+  const now = Date.now();
+
+  // Remove conversations that have been inactive for too long.
+  for (const [key, conversation] of conversations.entries()) {
+    if (now - conversation.updatedAt > CONVERSATION_TTL) {
+      conversations.delete(key);
+    }
+  }
+
+  const key = getConversationKey(userId, conversationId);
+  const conversation = conversations.get(key);
+
+  return conversation?.turns || [];
+}
+
+function saveConversationHistory(
+  userId,
+  conversationId,
+  previousTurns,
+  currentTurn,
+) {
+  const now = Date.now();
+  const key = getConversationKey(userId, conversationId);
+
+  const turns = [...previousTurns, currentTurn].slice(-MAX_HISTORY_TURNS);
+
+  conversations.set(key, {
+    turns,
+    updatedAt: now,
+  });
+
+  // Limit the number of active conversations retained per user.
+  const userConversations = [...conversations.entries()]
+    .filter(([conversationKey]) => conversationKey.startsWith(`${userId}:`))
+    .sort((a, b) => a[1].updatedAt - b[1].updatedAt);
+
+  while (userConversations.length > MAX_CONVERSATIONS_PER_USER) {
+    const [oldestKey] = userConversations.shift();
+    conversations.delete(oldestKey);
+  }
+}
 
 const getFunctionCalls = (response) => {
   if (Array.isArray(response.functionCalls)) {
@@ -211,7 +271,7 @@ const getSafeToolError = (error) => {
   return "Unable to retrieve the requested GameZone information right now.";
 };
 
-export const chatWithGameZoneAI = async (message, user) => {
+export const chatWithGameZoneAI = async (message, user, conversationId) => {
   if (!user?._id || !user?.role) {
     const error = new Error("Authenticated user information is required");
     error.statusCode = 401;
@@ -247,7 +307,19 @@ export const chatWithGameZoneAI = async (message, user) => {
     throw error;
   }
 
-  const contents = [
+  if (
+    typeof conversationId !== "string" ||
+    !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+      conversationId,
+    )
+  ) {
+    throw new Error("A valid conversation ID is required.");
+  }
+
+  const userId = String(user._id);
+  const previousTurns = getConversationHistory(userId, conversationId);
+
+  const currentTurn = [
     {
       role: "user",
       parts: [{ text: trimmedMessage }],
@@ -256,10 +328,12 @@ export const chatWithGameZoneAI = async (message, user) => {
 
   const tools = getAiToolsForRole(user.role);
 
+  let bookingDraftAccessed = false;
+
   for (let round = 0; round <= MAX_TOOL_ROUNDS; round += 1) {
     const response = await gemini.models.generateContent({
       model: MODEL_NAME,
-      contents,
+      contents: [...previousTurns.flat(), ...currentTurn],
       config: {
         systemInstruction: `${SYSTEM_INSTRUCTION}
 
@@ -289,7 +363,28 @@ Authenticated user role: ${user.role}.`,
         throw new Error(
           "The AI could not generate a response. Please try again.",
         );
-      return { reply };
+
+      const finalModelContent = response.candidates?.[0]?.content;
+
+      if (finalModelContent) {
+        currentTurn.push(finalModelContent);
+      } else {
+        currentTurn.push({
+          role: "model",
+          parts: [{ text: reply }],
+        });
+      }
+
+      saveConversationHistory(
+        userId,
+        conversationId,
+        previousTurns,
+        currentTurn,
+      );
+      return {
+        reply,
+        bookingDraftAccessed,
+      };
     }
 
     // Do not execute more than the permitted number of tool rounds.
@@ -304,12 +399,16 @@ Authenticated user role: ${user.role}.`,
     }
 
     // Preserve the model's function-call message in the conversation.
-    contents.push(modelContent);
+    currentTurn.push(modelContent);
 
     const functionResponseParts = [];
 
     for (const functionCall of functionCalls) {
       let result;
+
+      if (bookingDraftTools.has(functionCall.name)) {
+        bookingDraftAccessed = true;
+      }
 
       try {
         result = await executeAiTool(
@@ -339,7 +438,7 @@ Authenticated user role: ${user.role}.`,
     }
 
     // Send all tool results back to Gemini.
-    contents.push({
+    currentTurn.push({
       role: "user",
       parts: functionResponseParts,
     });
@@ -348,5 +447,6 @@ Authenticated user role: ${user.role}.`,
   return {
     reply:
       "I couldn't complete that request right now. Please try asking again.",
+    bookingDraftAccessed,
   };
 };

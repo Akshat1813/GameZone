@@ -2,10 +2,10 @@
 import { apiRequest } from "./api.js";
 
 // Send a message to the authenticated GameZone AI assistant.
-export const sendAIMessage = async (message) => {
+export const sendAIMessage = async (message, conversationId) => {
   const response = await apiRequest("/ai/chat", {
     method: "POST",
-    body: JSON.stringify({ message }),
+    body: JSON.stringify({ message, conversationId }),
   });
 
   return response.data;

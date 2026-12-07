@@ -7,19 +7,15 @@ import {
 
 export const chatWithAI = async (req, res) => {
   try {
-    const { message } = req.body;
+    const { message, conversationId } = req.body;
 
-    const result = await chatWithGameZoneAI(message, req.user);
+    const result = await chatWithGameZoneAI(message, req.user, conversationId);
 
-    // Retrieve the latest server-managed booking draft
-    // after Gemini has completed its tool interactions.
-    const bookingDraft = getAiBookingDraft(req.user._id);
-    console.log(
-      "Current booking draft for user",
-      req.user._id,
-      ":",
-      bookingDraft,
-    );
+    // Return a booking draft only when booking-related tools
+    // were accessed during the current AI conversation.
+    const bookingDraft = result.bookingDraftAccessed
+      ? getAiBookingDraft(req.user._id)
+      : null;
 
     return res.status(200).json({
       success: true,
