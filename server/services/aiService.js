@@ -144,7 +144,7 @@ Rules:
   - Station.
   - Booking date and start time.
   - Duration.
-  - Extra controllers.
+  - Extra controllers (Assume only 1 controller by default for a booking and the controllerCount as total controllers the station has, not as the number of controllers available by default).
   - Selected accessories.
   - Payment mode.
   - Optional notes, if provided.
