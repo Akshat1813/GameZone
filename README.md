@@ -1,199 +1,235 @@
-# Gaming Lounge
+# GameZone – Gaming Lounge Management Platform
 
-A full-stack gaming lounge management application for browsing games, booking gaming sessions and stations, ordering food, making payments, and managing lounge operations.
+GameZone is a full-stack gaming lounge management platform designed to simplify gaming session bookings, station management, food ordering, and administrative operations. It provides customers with a streamlined booking experience and administrators with tools to manage day-to-day lounge operations.
+
+The platform also includes **GameZone AI**, an AI-powered assistant that helps users explore the platform and prepare gaming session bookings through natural-language conversations.
 
 ## Features
 
-### Customer Experience
+### Customer Features
 
-- Register, log in, update profile, reset password, and manage account details
-- Browse games, platforms, stations, and gaming session options
-- Book gaming sessions and view booking history
-- Add food items to a cart and place food orders
-- Pay for sessions and food orders with Cashfree
-- View session status and receive automated session reminder emails
+- **User Authentication:** Secure registration and login.
+- **Profile Management:** View and update account information.
+- **Game Discovery:** Browse games and explore supported gaming platforms.
+- **Station Discovery:** View available gaming stations and their supported games.
+- **Session Booking:** Book gaming sessions based on station availability.
+- **Booking Management:** View, reschedule, and cancel eligible bookings.
+- **OTP-Based Session Management:** Use verification codes to start and end gaming sessions.
+- **Food Ordering:** Browse the food menu, manage the cart, and place orders.
+- **Order Tracking:** Track food order status and view order history.
+- **Online Payments:** Integrated Cashfree payment workflow.
 
-### Admin Dashboard
+### Admin Features
 
-- Manage games, platforms, stations, and gaming sessions
-- Manage customers and booking statuses
-- Manage food categories, menu items, stock, and availability
-- View and update food orders
-- Restore or remove deleted records
+- **Dashboard:** Monitor gaming lounge operations.
+- **Game Management:** Create, update, and manage games.
+- **Platform Management:** Maintain supported gaming platforms.
+- **Station Management:** Manage station details, images, and availability.
+- **Session Management:** Monitor bookings and update session statuses.
+- **Customer Management:** View customer information.
+- **Food Management:** Manage food categories, menu items, and stock.
+- **Food Order Management:** Process and update customer orders.
 
-## Tech Stack
+### GameZone AI
 
-### Frontend
+GameZone AI provides an AI-powered conversational interface integrated into the application.
 
-- React 19
-- Vite 8
-- React Router
-- React Icons
-- Cashfree JavaScript Checkout
+Key capabilities include:
 
-### Backend
+- Natural-language interaction using Google's Gemini API.
+- Function calling to interact with supported application features.
+- Role-aware access to customer and administrative capabilities.
+- Assistance with gaming session booking workflows.
+- Booking preparation and confirmation through dedicated backend endpoints.
+- Temporary, server-side conversation history for multi-turn interactions.
 
-- Node.js
-- Express 5
-- MongoDB with Mongoose
-- JSON Web Tokens
-- bcryptjs
-- Multer and Cloudinary
-- Cashfree Payment Gateway
-- Nodemailer
-- node-cron
+Conversation history is maintained in server memory rather than persisted in the database. Starting a new conversation or refreshing the page creates a fresh chat session. Booking drafts are managed separately from conversational history.
+
+## Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React, JavaScript, CSS |
+| Build Tool | Vite |
+| Backend | Node.js, Express.js |
+| Database | MongoDB, Mongoose |
+| Authentication | JWT |
+| AI Integration | Google Gemini API |
+| Payments | Cashfree |
+| Email Services | Brevo |
+| Image Storage | Cloudinary |
+| Deployment | Vercel, Render |
 
 ## Project Structure
 
 ```text
-Gaming Lounge/
-|-- client/                 # React and Vite frontend
-|   |-- public/
-|   `-- src/
-|       |-- api/
-|       |-- assets/
-|       |-- components/
-|       `-- pages/
-`-- server/                 # Express and MongoDB backend
-    |-- config/
-    |-- controllers/
-    |-- middlewares/
-    |-- models/
-    |-- routes/
-    |-- services/
-    |-- utils/
-    `-- validators/
+GameZone/
+├── client/
+│   ├── public/
+│   └── src/
+│       ├── api/
+│       ├── assets/
+│       ├── components/
+│       └── pages/
+│
+├── server/
+│   ├── config/
+│   ├── controllers/
+│   ├── middlewares/
+│   ├── models/
+│   ├── routes/
+│   ├── services/
+│   ├── utils/
+│   └── validators/
+│
+└── README.md
 ```
 
-## Prerequisites
+## Getting Started
 
-- Node.js 18 or newer
+### Prerequisites
+
+Make sure the following are installed:
+
+- Node.js
 - npm
-- MongoDB, either local or MongoDB Atlas
-- A Cashfree account for payment processing
-- A Cloudinary account for media uploads
-- An email account with an app password for transactional emails
+- MongoDB instance
+- Git
 
-## Installation
+### 1. Clone the Repository
 
-From the project root, install the client and server dependencies:
+```bash
+git clone https://github.com/Akshat1813/GameZone.git
+cd GameZone
+```
 
-```powershell
-cd client
-npm install
+### 2. Configure the Backend
 
-cd ..\server
+Navigate to the server directory:
+
+```bash
+cd server
 npm install
 ```
 
-## Environment Variables
+Create a `.env` file inside the `server` directory.
 
-Create a `server/.env` file with the following values:
+Configure the environment variables required by the backend:
 
 ```env
 PORT=5000
-MONGO_URI=mongodb://127.0.0.1:27017/gaming-lounge
-JWT_SECRET=replace_with_a_long_random_secret
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
 
-CLIENT_URL=http://localhost:5173
-
-CASHFREE_CLIENT_ID=your_cashfree_client_id
-CASHFREE_CLIENT_SECRET=your_cashfree_client_secret
+GEMINI_API_KEY=your_gemini_api_key
 
 CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
 CLOUDINARY_API_KEY=your_cloudinary_api_key
 CLOUDINARY_API_SECRET=your_cloudinary_api_secret
 
-EMAIL_USER=your_email_address
-EMAIL_APP_PASSWORD=your_email_app_password
+CASHFREE_CLIENT_ID=your_cashfree_client_id
+CASHFREE_CLIENT_SECRET=your_cashfree_client_secret
+
+BREVO_API_KEY=your_brevo_api_key
+EMAIL_USER=your_sender_email
 ```
 
-Create a `client/.env` file if you need to override the default API URL:
+Use valid credentials for the services you intend to enable. Payment configuration should match the environment in which the application is running.
+
+Start the backend:
+
+```bash
+npm run dev
+```
+
+The backend runs on port `5000` by default.
+
+### 3. Configure the Frontend
+
+Open another terminal and navigate to the client directory:
+
+```bash
+cd client
+npm install
+```
+
+Create a `.env` file inside the `client` directory:
 
 ```env
 VITE_API_URL=http://localhost:5000/api
 ```
 
-The frontend uses `http://localhost:5000/api` by default, and the backend uses port `5000` by default.
+Start the frontend:
 
-## Running the Application
-
-Start the backend:
-
-```powershell
-cd server
+```bash
 npm run dev
 ```
 
-The API health endpoint will be available at `http://localhost:5000/`.
-
-Start the frontend in a second terminal:
-
-```powershell
-cd client
-npm run dev
-```
-
-Open the Vite URL shown in the terminal, normally `http://localhost:5173/`.
-
-## Available Scripts
-
-### Frontend
-
-Run from `client/`:
-
-- `npm run dev` starts the Vite development server
-- `npm run build` creates a production build
-- `npm run preview` serves the production build locally
-- `npm run lint` runs ESLint
-
-### Backend
-
-Run from `server/`:
-
-- `npm run dev` starts the server with Nodemon
-- `npm start` starts the server with Node.js
+Vite will provide the local development URL in the terminal.
 
 ## API Overview
 
-The backend exposes routes for:
+The backend exposes REST API endpoints for the application's main features.
 
-- Authentication: `/api/auth`
-- Games: `/api/games`
-- Platforms: `/api/platforms`
-- Stations: `/api/stations`
-- Gaming sessions: `/api/sessions`
-- Customers: `/api/customers`
-- Food categories: `/api/food-categories`
-- Food menu items: `/api/food-menu-items`
-- Food orders: `/api/food-orders`
-- Session payments: `/api/payments/cashfree`
-- Food payments: `/api/food-payments/cashfree`
+| Route | Purpose |
+|---|---|
+| `/api/auth` | Authentication |
+| `/api/ai` | AI assistant and booking workflows |
+| `/api/games` | Game management |
+| `/api/platforms` | Gaming platform management |
+| `/api/stations` | Gaming station management |
+| `/api/sessions` | Gaming session bookings |
+| `/api/customers` | Customer management |
+| `/api/food-categories` | Food category management |
+| `/api/food-menu-items` | Food menu management |
+| `/api/food-orders` | Food order management |
+| `/api/payments/cashfree` | Gaming session payments |
+| `/api/food-payments/cashfree` | Food order payments |
 
-The Cashfree webhook endpoint is:
+The backend also provides a root endpoint for basic server availability checks.
 
-```text
-POST /api/payments/cashfree/webhook
-```
+## AI Conversation Management
 
-For production payments, configure this webhook URL in the Cashfree dashboard and use the public HTTPS URL of your deployed backend.
+GameZone AI uses temporary in-memory conversation storage.
 
-## Production Build
+- Conversations are isolated by authenticated user and conversation ID.
+- Conversation history supports multi-turn interactions, including AI function calls and tool responses.
+- The system retains a limited number of recent conversation turns.
+- Conversations expire after a period of inactivity.
+- Conversation history is not stored permanently in MongoDB.
+- Server restarts clear the in-memory conversation history.
 
-Build the frontend:
+This approach supports contextual conversations while avoiding permanent storage of chat history.
 
-```powershell
-cd client
-npm run build
-```
+## Deployment
 
-The generated frontend files are written to `client/dist/`.
+The application is deployed using separate frontend and backend hosting services.
 
-Set `VITE_API_URL` to the deployed backend API URL before creating the production build. The backend should use the production MongoDB URI, frontend URL, Cashfree credentials, Cloudinary credentials, and email credentials in its environment.
+| Component | Hosting |
+|---|---|
+| Frontend | Vercel |
+| Backend | Render |
+| Database | MongoDB |
 
-## Notes
+The frontend communicates with the backend through the configured `VITE_API_URL` environment variable.
 
-- `CASHFREE_CLIENT_ID` and `CASHFREE_CLIENT_SECRET` are required to start the server.
-- Uploaded media is served from the backend `/uploads` route.
-- Authentication tokens are stored in browser local storage.
-- The server starts a scheduled job that sends session reminder emails.
+Ensure that production environment variables, database connectivity, CORS settings, and third-party service credentials are configured correctly before deployment.
+
+## Security and Configuration
+
+- Sensitive credentials are managed through environment variables.
+- Authentication-protected routes use backend middleware.
+- Administrative functionality is restricted through role-based authorization.
+- Payment processing is handled through the Cashfree integration.
+- Image uploads use Cloudinary.
+- Email notifications use Brevo.
+
+Never commit `.env` files, API keys, database credentials, or other sensitive configuration to version control.
+
+## Repository
+
+**GitHub:** https://github.com/Akshat1813/GameZone
+
+---
+
+*GameZone is an ongoing full-stack development project focused on combining gaming lounge operations, customer convenience, and AI-assisted workflows in a single platform.*
