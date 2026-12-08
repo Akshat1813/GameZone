@@ -2,7 +2,64 @@
 
 GameZone is a full-stack gaming lounge management platform designed to simplify gaming session bookings, station management, food ordering, and administrative operations. It provides customers with a streamlined booking experience and administrators with tools to manage day-to-day lounge operations.
 
-The platform also includes **GameZone AI**, an AI-powered assistant that helps users explore the platform and prepare gaming session bookings through natural-language conversations.
+The platform also features **GameZone AI**, an AI-powered conversational assistant that helps users explore the platform and prepare gaming session bookings through natural-language interactions.
+
+## Live Demo
+
+**Live Application:** [GameZone](https://gamezone-seven-tau.vercel.app)
+
+**GitHub Repository:** [Akshat1813/GameZone](https://github.com/Akshat1813/GameZone)
+
+## Screenshots
+
+### Home Page
+
+![GameZone Home Page](Docs/Demo%20Screenshots/Home%20Page.png)
+
+### Games Page
+
+![Games Page](Docs/Demo%20Screenshots/Games%20Page.png)
+
+### Stations Page
+
+![Stations Page](Docs/Demo%20Screenshots/Stations%20Page.png)
+
+### Food & Drinks
+
+![Food and Drinks Page](Docs/Demo%20Screenshots/Food%20%26%20Drinks%20Page.png)
+
+### My Bookings
+
+![My Bookings Page](Docs/Demo%20Screenshots/My%20Bookings%20Page.png)
+
+## GameZone AI Showcase
+
+### AI Assistant – Screenshot 1
+
+![GameZone AI 1](Docs/Demo%20Screenshots/GameZone%20AI%201.png)
+
+### AI Assistant – Screenshot 2
+
+![GameZone AI 2](Docs/Demo%20Screenshots/GameZone%20AI%202.png)
+
+### AI Assistant – Screenshot 3
+
+![GameZone AI 3](Docs/Demo%20Screenshots/GameZone%20AI%203.png)
+
+### AI Assistant – Screenshot 4
+
+![GameZone AI 4](Docs/Demo%20Screenshots/GameZone%20AI%204.png)
+
+### AI Capabilities
+
+- Natural-language interaction using Google's Gemini API.
+- Function calling to interact with supported application features.
+- Role-aware access to customer and administrative capabilities.
+- Assistance with gaming session booking workflows.
+- Booking preparation and confirmation through dedicated backend endpoints.
+- Temporary, server-side conversation history for multi-turn interactions.
+
+Conversation history is maintained in server memory rather than persisted in the database. Starting a new conversation or refreshing the page creates a fresh chat session. Booking drafts are managed separately from conversational history.
 
 ## Features
 
@@ -29,21 +86,6 @@ The platform also includes **GameZone AI**, an AI-powered assistant that helps u
 - **Customer Management:** View customer information.
 - **Food Management:** Manage food categories, menu items, and stock.
 - **Food Order Management:** Process and update customer orders.
-
-### GameZone AI
-
-GameZone AI provides an AI-powered conversational interface integrated into the application.
-
-Key capabilities include:
-
-- Natural-language interaction using Google's Gemini API.
-- Function calling to interact with supported application features.
-- Role-aware access to customer and administrative capabilities.
-- Assistance with gaming session booking workflows.
-- Booking preparation and confirmation through dedicated backend endpoints.
-- Temporary, server-side conversation history for multi-turn interactions.
-
-Conversation history is maintained in server memory rather than persisted in the database. Starting a new conversation or refreshing the page creates a fresh chat session. Booking drafts are managed separately from conversational history.
 
 ## Technology Stack
 
@@ -81,6 +123,18 @@ GameZone/
 │   ├── services/
 │   ├── utils/
 │   └── validators/
+│
+├── Docs/
+│   └── screenshots/
+│       ├── Home-Page.png
+│       ├── Games-Page.png
+│       ├── Stations-Page.png
+│       ├── Food-Drinks-Page.png
+│       ├── My-Bookings-Page.png
+│       ├── GameZone-AI-1.png
+│       ├── GameZone-AI-2.png
+│       ├── GameZone-AI-3.png
+│       └── GameZone-AI-4.png
 │
 └── README.md
 ```
@@ -226,10 +280,6 @@ Ensure that production environment variables, database connectivity, CORS settin
 
 Never commit `.env` files, API keys, database credentials, or other sensitive configuration to version control.
 
-## Repository
-
-**GitHub:** https://github.com/Akshat1813/GameZone
-
 ---
 
-*GameZone is an ongoing full-stack development project focused on combining gaming lounge operations, customer convenience, and AI-assisted workflows in a single platform.*
+*GameZone is a full-stack development project focused on combining gaming lounge operations, customer convenience, and AI-assisted workflows in a single platform.*
