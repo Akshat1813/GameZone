@@ -906,7 +906,7 @@ export const verifyCashfreePaymentService = async (orderId, userId) => {
         session: getSafeSessionData(session),
       };
     });
-        if (
+    if (
       !verificationResult.alreadyVerified &&
       verificationResult.session?._id
     ) {
@@ -919,6 +919,13 @@ export const verifyCashfreePaymentService = async (orderId, userId) => {
           .populate("games", "name");
 
         if (createdSession?.user?.email) {
+          const scheduledDateIST = `${new Date(
+            createdSession.scheduledDate,
+          ).toLocaleString("en-IN", {
+            timeZone: "Asia/Kolkata",
+            dateStyle: "medium",
+            timeStyle: "short",
+          })} IST`;
           await sendEmail({
             to: createdSession.user.email,
             subject: "Your GameZone booking is confirmed!",
@@ -930,7 +937,7 @@ export const verifyCashfreePaymentService = async (orderId, userId) => {
                 <h3 style="color: #c7ff39;">Booking Details</h3>
                 <p><strong>Station:</strong> ${createdSession.station.name || createdSession.station.stationNumber}</p>
                 <p><strong>Game:</strong> ${createdSession.games.name}</p>
-                <p><strong>Scheduled Date & Time:</strong> ${new Date(createdSession.scheduledDate).toLocaleString()}</p>
+                <p><strong>Scheduled Date & Time:</strong> ${scheduledDateIST}</p>
                 <p><strong>Duration:</strong> ${createdSession.durationInMinutes / 60} hour(s)</p>
                 <p><strong>Notes:</strong> ${createdSession?.notes || "None"}</p>
                 <p><strong>Payment Mode:</strong> Online</p>
@@ -940,7 +947,7 @@ export const verifyCashfreePaymentService = async (orderId, userId) => {
                 <p style="color: #999999;">The GameZone Team</p>
               </div>
             `,
-            text: `Hi ${createdSession.user.name}, your GameZone booking is confirmed. Game: ${createdSession.games.name}. Scheduled: ${new Date(createdSession.scheduledDate).toLocaleString()}. Duration: ${createdSession.durationInMinutes} minutes. Payment Mode: Online. Payment Status: Paid. Total: ₹${createdSession.payment.totalAmount}.`,
+            text: `Hi ${createdSession.user.name}, your GameZone booking is confirmed. Game: ${createdSession.games.name}. Scheduled: ${scheduledDateIST}. Duration: ${createdSession.durationInMinutes} minutes. Payment Mode: Online. Payment Status: Paid. Total: ₹${createdSession.payment.totalAmount}.`,
           });
         }
       } catch (emailError) {

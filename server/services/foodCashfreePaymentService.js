@@ -1,4 +1,3 @@
-
 import mongoose from "mongoose";
 import { randomBytes } from "crypto";
 
@@ -46,10 +45,7 @@ const getSuccessfulPayments = (payments) =>
   );
 
 // Create a Cashfree payment attempt for a food order.
-export const createFoodCashfreeOrderService = async (
-  paymentData,
-  userId,
-) => {
+export const createFoodCashfreeOrderService = async (paymentData, userId) => {
   ensureValidId(paymentData.sessionId, "session");
 
   if (!Array.isArray(paymentData.items) || paymentData.items.length === 0) {
@@ -136,16 +132,11 @@ export const createFoodCashfreeOrderService = async (
     const quantity = quantities.get(menuItemId);
 
     if (!activeCategoryIds.has(menuItem.category.toString())) {
-      throw createError(
-        `${menuItem.name} belongs to an inactive category`,
-      );
+      throw createError(`${menuItem.name} belongs to an inactive category`);
     }
 
     if (Number(menuItem.stockQuantity) < quantity) {
-      throw createError(
-        `Insufficient stock for ${menuItem.name}`,
-        409,
-      );
+      throw createError(`Insufficient stock for ${menuItem.name}`, 409);
     }
 
     const unitPrice = Number(menuItem.price);
@@ -188,9 +179,10 @@ export const createFoodCashfreeOrderService = async (
     },
   });
 
-  const clientUrl = (
-    process.env.CLIENT_URL || "http://localhost:5173"
-  ).replace(/\/$/, "");
+  const clientUrl = (process.env.CLIENT_URL || "http://localhost:5173").replace(
+    /\/$/,
+    "",
+  );
 
   try {
     const response = await cashfree.PGCreateOrder({
@@ -214,10 +206,8 @@ export const createFoodCashfreeOrderService = async (
       throw new Error("Cashfree did not return a payment session ID");
     }
 
-    foodPayment.cashfree.paymentSessionId =
-      cashfreeData.payment_session_id;
-    foodPayment.cashfree.orderStatus =
-      cashfreeData.order_status || "ACTIVE";
+    foodPayment.cashfree.paymentSessionId = cashfreeData.payment_session_id;
+    foodPayment.cashfree.orderStatus = cashfreeData.order_status || "ACTIVE";
 
     await foodPayment.save();
 
@@ -236,8 +226,7 @@ export const createFoodCashfreeOrderService = async (
     await FoodPayment.findByIdAndUpdate(foodPayment._id, {
       $set: {
         "cashfree.reconciliationStatus": "Review Required",
-        "cashfree.reconciliationNote":
-          `Cashfree order creation outcome needs verification: ${error.message}`,
+        "cashfree.reconciliationNote": `Cashfree order creation outcome needs verification: ${error.message}`,
         "cashfree.reconciliationUpdatedAt": new Date(),
       },
     });
@@ -250,10 +239,7 @@ export const createFoodCashfreeOrderService = async (
 };
 
 // Verify a food payment directly with Cashfree.
-export const verifyFoodCashfreePaymentService = async (
-  orderId,
-  userId,
-) => {
+export const verifyFoodCashfreePaymentService = async (orderId, userId) => {
   if (!orderId || typeof orderId !== "string") {
     throw createError("Invalid Cashfree order ID");
   }
@@ -288,10 +274,7 @@ export const verifyFoodCashfreePaymentService = async (
   const cashfreeOrder = orderResponse.data;
   const cashfreePayments = paymentsResponse.data;
 
-  if (
-    !cashfreeOrder ||
-    cashfreeOrder.order_id !== orderId
-  ) {
+  if (!cashfreeOrder || cashfreeOrder.order_id !== orderId) {
     throw createError("Cashfree order details could not be verified", 400);
   }
 
@@ -308,8 +291,7 @@ export const verifyFoodCashfreePaymentService = async (
     return (
       payment.order_id === orderId &&
       String(payment.payment_currency || "").toUpperCase() === "INR" &&
-      roundMoney(payment.payment_amount) ===
-        roundMoney(foodPayment.totalAmount)
+      roundMoney(payment.payment_amount) === roundMoney(foodPayment.totalAmount)
     );
   });
 
@@ -360,8 +342,7 @@ export const verifyFoodCashfreePaymentService = async (
           foodOrder: existingOrder,
           alreadyVerified: true,
           requiresReconciliation:
-            currentPayment.cashfree.reconciliationStatus ===
-            "Review Required",
+            currentPayment.cashfree.reconciliationStatus === "Review Required",
         };
 
         return;
@@ -381,9 +362,7 @@ export const verifyFoodCashfreePaymentService = async (
         );
       }
 
-      const menuItemIds = currentPayment.items.map(
-        (item) => item.menuItem,
-      );
+      const menuItemIds = currentPayment.items.map((item) => item.menuItem);
 
       const menuItems = await FoodMenuItem.find({
         _id: { $in: menuItemIds },
@@ -426,9 +405,7 @@ export const verifyFoodCashfreePaymentService = async (
         }
 
         if (Number(menuItem.stockQuantity) < item.quantity) {
-          reconciliationReasons.push(
-            `Insufficient stock for ${item.name}.`,
-          );
+          reconciliationReasons.push(`Insufficient stock for ${item.name}.`);
         }
       }
 
@@ -449,13 +426,11 @@ export const verifyFoodCashfreePaymentService = async (
         );
         currentPayment.cashfree.paymentGroup =
           primaryPayment.payment_group || null;
-        currentPayment.cashfree.orderStatus =
-          cashfreeOrder.order_status;
+        currentPayment.cashfree.orderStatus = cashfreeOrder.order_status;
         currentPayment.cashfree.verifiedAt = now;
         currentPayment.cashfree.additionalSuccessfulPayments =
           extraPaymentRecords;
-        currentPayment.cashfree.reconciliationStatus =
-          "Review Required";
+        currentPayment.cashfree.reconciliationStatus = "Review Required";
         currentPayment.cashfree.reconciliationNote =
           reconciliationReasons.join(" ");
         currentPayment.cashfree.reconciliationUpdatedAt = now;
@@ -512,8 +487,7 @@ export const verifyFoodCashfreePaymentService = async (
               paymentGateway: "Cashfree",
               cashfree: {
                 orderId,
-                paymentSessionId:
-                  currentPayment.cashfree.paymentSessionId,
+                paymentSessionId: currentPayment.cashfree.paymentSessionId,
                 cfPaymentId: String(primaryPayment.cf_payment_id),
                 paymentGroup: primaryPayment.payment_group || null,
                 verifiedAt: now,
@@ -570,8 +544,7 @@ export const verifyFoodCashfreePaymentService = async (
         extraPaymentRecords;
 
       if (additionalPayments.length > 0) {
-        currentPayment.cashfree.reconciliationStatus =
-          "Review Required";
+        currentPayment.cashfree.reconciliationStatus = "Review Required";
         currentPayment.cashfree.reconciliationNote =
           "Multiple successful Cashfree payments were detected for this food order. Additional charge(s) require administrator review.";
         currentPayment.cashfree.reconciliationUpdatedAt = now;
@@ -581,7 +554,8 @@ export const verifyFoodCashfreePaymentService = async (
       await currentPayment.save({ session: dbSession });
 
       result = {
-        message: "Your food payment has been verified and your order has been placed.",
+        message:
+          "Your food payment has been verified and your order has been placed.",
         foodOrder: createdOrder,
         alreadyVerified: false,
         requiresReconciliation: additionalPayments.length > 0,
@@ -598,8 +572,7 @@ export const verifyFoodCashfreePaymentService = async (
         "cashfree.orderStatus": cashfreeOrder.order_status,
         "cashfree.verifiedAt": now,
         "cashfree.reconciliationStatus": "Review Required",
-        "cashfree.reconciliationNote":
-          `Cashfree confirmed payment, but order processing failed: ${error.message}`,
+        "cashfree.reconciliationNote": `Cashfree confirmed payment, but order processing failed: ${error.message}`,
         "cashfree.reconciliationUpdatedAt": new Date(),
       },
     });
@@ -608,7 +581,6 @@ export const verifyFoodCashfreePaymentService = async (
       "Your payment was received, but we could not complete the food order automatically. Please contact the lounge administrator.",
       409,
     );
-  
   } finally {
     await dbSession.endSession();
   }
@@ -643,9 +615,14 @@ export const verifyFoodCashfreePaymentService = async (
           )
           .join("");
 
-        const orderDate = new Date(createdOrder.createdAt).toLocaleString(
+        const orderDate = `${new Date(createdOrder.createdAt).toLocaleString(
           "en-IN",
-        );
+          {
+            timeZone: "Asia/Kolkata",
+            dateStyle: "medium",
+            timeStyle: "short",
+          },
+        )} IST`;
 
         await sendEmail({
           to: createdOrder.user.email,
@@ -698,10 +675,7 @@ Order Date: ${orderDate}
 
 Items:
 ${createdOrder.items
-  .map(
-    (item) =>
-      `${item.name} x ${item.quantity} - ₹${item.subtotal}`,
-  )
+  .map((item) => `${item.name} x ${item.quantity} - ₹${item.subtotal}`)
   .join("\n")}
 
 Payment Method: Cashfree Online
@@ -723,4 +697,3 @@ The GameZone Team.
 
   return result;
 };
-

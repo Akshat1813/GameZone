@@ -28,6 +28,23 @@ const normalizePlatformName = (value) => {
 
   return aliases[normalized] || normalized;
 };
+
+const formatDateTimeIST = (date) => {
+  if (!date) return null;
+
+  const parsedDate = new Date(date);
+
+  if (Number.isNaN(parsedDate.getTime())) {
+    return null;
+  }
+
+  return `${parsedDate.toLocaleString("en-IN", {
+    timeZone: "Asia/Kolkata",
+    dateStyle: "medium",
+    timeStyle: "short",
+  })} IST`;
+};
+
 // Customer and admin: retrieve games currently available at GameZone.
 
 export const getAvailableGames = async () => {
@@ -79,7 +96,6 @@ export const getAvailableStations = async ({
   }));
 };
 
-
 export const checkStationAvailability = async ({
   stationNumber,
   scheduledDate,
@@ -91,9 +107,7 @@ export const checkStationAvailability = async ({
 
   const stations = await getAllStationsService();
 
-  const station = stations.find(
-    (item) => item.stationNumber === stationNumber,
-  );
+  const station = stations.find((item) => item.stationNumber === stationNumber);
 
   if (!station) {
     throw new Error("Station not found.");
@@ -105,7 +119,6 @@ export const checkStationAvailability = async ({
     durationInMinutes,
   });
 };
-
 
 // Customer and admin: retrieve currently available food menu items.
 export const getAvailableFoodMenu = async () => {
@@ -130,7 +143,7 @@ export const getMyBookingHistory = async (userId) => {
   const sessions = await getMySessionsService(userId);
 
   return sessions.map((session) => ({
-    scheduledDate: session.scheduledDate.toLocaleString(),
+    scheduledDate: formatDateTimeIST(session.scheduledDate),
     durationInMinutes: session.durationInMinutes,
     sessionStatus: session.sessionStatus,
 
@@ -156,8 +169,8 @@ export const getMyBookingHistory = async (userId) => {
       pendingAmount: session.payment?.pendingAmount,
     },
 
-    actualStartTime: session.actualStartTime ? session.actualStartTime.toLocaleString() : null,
-    actualEndTime: session.actualEndTime ? session.actualEndTime.toLocaleString() : null,
+    actualStartTime: formatDateTimeIST(session.actualStartTime),
+    actualEndTime: formatDateTimeIST(session.actualEndTime),
   }));
 };
 
@@ -186,7 +199,7 @@ export const getMyFoodOrderHistory = async (userId) => {
     },
 
     notes: order.notes || "",
-    createdAt: order.createdAt.toLocaleString(),
+    createdAt: formatDateTimeIST(order.createdAt),
   }));
 };
 

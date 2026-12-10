@@ -420,7 +420,13 @@ export const createSessionService = async (sessionData, userId) => {
       path: "games",
       populate: { path: "platforms", select: "name" },
     });
-
+  const scheduledDateIST = `${new Date(
+    createdSession.scheduledDate,
+  ).toLocaleString("en-IN", {
+    timeZone: "Asia/Kolkata",
+    dateStyle: "medium",
+    timeStyle: "short",
+  })} IST`;
   try {
     await sendEmail({
       to: createdSession.user.email,
@@ -433,7 +439,7 @@ export const createSessionService = async (sessionData, userId) => {
         <h3 style="color: #c7ff39;">Booking Details</h3>
         <p><strong>Station:</strong> ${createdSession.station.name || createdSession.station.stationNumber}</p>
         <p><strong>Game:</strong> ${createdSession.games.name}</p>
-        <p><strong>Scheduled Date & Time:</strong> ${new Date(createdSession.scheduledDate).toLocaleString()}</p>
+        <p><strong>Scheduled Date & Time:</strong> ${scheduledDateIST}</p>
         <p><strong>Duration:</strong> ${createdSession.durationInMinutes / 60} hour(s)</p>
         <p><strong>Payment Mode:</strong> ${createdSession.payment?.paymentMode || "At Lounge"}</p>
         <p><strong>Total Amount:</strong> ₹${createdSession.payment.totalAmount}</p>
@@ -441,7 +447,7 @@ export const createSessionService = async (sessionData, userId) => {
         <p style="color: #999999;">The GameZone Team</p>
       </div>
     `,
-      text: `Hi ${createdSession.user.name}, your GameZone booking has been confirmed. Game: ${createdSession.games.name}. Scheduled: ${new Date(createdSession.scheduledDate).toLocaleString()}. Duration: ${createdSession.durationInMinutes} minutes. Total: ₹${createdSession.payment.totalAmount}.`,
+      text: `Hi ${createdSession.user.name}, your GameZone booking has been confirmed. Game: ${createdSession.games.name}. Scheduled: ${scheduledDateIST}. Duration: ${createdSession.durationInMinutes} minutes. Total: ₹${createdSession.payment.totalAmount}.`,
     });
   } catch (emailError) {
     console.error("Booking confirmation email failed:", emailError.message);
@@ -1744,7 +1750,7 @@ export const getSessionByIdService = async (sessionId, userId, userRole) => {
   };
 };
 
-export const  getMySessionsService = async (userId) => {
+export const getMySessionsService = async (userId) => {
   return await Session.find({ user: userId })
     .populate({
       path: "station",
