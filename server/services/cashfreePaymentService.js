@@ -930,8 +930,9 @@ export const verifyCashfreePaymentService = async (orderId, userId) => {
                 <h3 style="color: #c7ff39;">Booking Details</h3>
                 <p><strong>Station:</strong> ${createdSession.station.name || createdSession.station.stationNumber}</p>
                 <p><strong>Game:</strong> ${createdSession.games.name}</p>
-                <p><strong>Scheduled Date & Time:</strong> ${new Date(createdSession.scheduledDate).toLocaleString("en-IN")}</p>
+                <p><strong>Scheduled Date & Time:</strong> ${new Date(createdSession.scheduledDate).toLocaleString()}</p>
                 <p><strong>Duration:</strong> ${createdSession.durationInMinutes / 60} hour(s)</p>
+                <p><strong>Notes:</strong> ${createdSession?.notes || "None"}</p>
                 <p><strong>Payment Mode:</strong> Online</p>
                 <p><strong>Payment Status:</strong> Paid</p>
                 <p><strong>Total Amount:</strong> ₹${createdSession.payment.totalAmount}</p>
@@ -939,7 +940,7 @@ export const verifyCashfreePaymentService = async (orderId, userId) => {
                 <p style="color: #999999;">The GameZone Team</p>
               </div>
             `,
-            text: `Hi ${createdSession.user.name}, your GameZone booking is confirmed. Game: ${createdSession.games.name}. Scheduled: ${new Date(createdSession.scheduledDate).toLocaleString("en-IN")}. Duration: ${createdSession.durationInMinutes} minutes. Payment Mode: Online. Payment Status: Paid. Total: ₹${createdSession.payment.totalAmount}.`,
+            text: `Hi ${createdSession.user.name}, your GameZone booking is confirmed. Game: ${createdSession.games.name}. Scheduled: ${new Date(createdSession.scheduledDate).toLocaleString()}. Duration: ${createdSession.durationInMinutes} minutes. Payment Mode: Online. Payment Status: Paid. Total: ₹${createdSession.payment.totalAmount}.`,
           });
         }
       } catch (emailError) {

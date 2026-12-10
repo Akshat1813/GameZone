@@ -233,6 +233,7 @@ export const createFoodOrderService = async (orderData, userId) => {
               .join("")}
             <p><strong>Total Amount:</strong> ₹${populatedOrder.totalAmount}</p>
             <p><strong>Station:</strong> ${populatedOrder.session?.station?.name || populatedOrder.session?.station?.stationNumber || "N/A"}</p>
+            <p><strong>Notes:</strong> ${populatedOrder?.notes || "None"}</p>
             <p><strong>Order Status:</strong> ${populatedOrder.status}</p>
             <p style="color: #c7ff39; font-weight: bold;">Enjoy your food!</p>
             <p style="color: #999999;">The GameZone Team</p>

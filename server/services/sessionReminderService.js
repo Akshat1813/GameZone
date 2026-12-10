@@ -46,7 +46,7 @@ const sendSessionReminders = async () => {
               <h3 style="color: #c7ff39;">Session Details</h3>
               <p><strong>Station:</strong> ${session.station?.name || session.station?.stationNumber || "N/A"}</p>
               <p><strong>Game:</strong> ${session.games?.name || "N/A"}</p>
-              <p><strong>Scheduled Date:</strong> ${new Date(session.scheduledDate).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}</p>
+              <p><strong>Scheduled Date:</strong> ${new Date(session.scheduledDate).toLocaleString( { dateStyle: "medium", timeStyle: "short" })}</p>
               <p><strong>Duration:</strong> ${session.durationInMinutes} minutes</p>
               <p style="color: #c7ff39; font-weight: bold;">We look forward to seeing you!</p>
               <p style="color: #999999;">The GameZone Team</p>

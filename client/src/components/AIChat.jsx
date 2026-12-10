@@ -27,7 +27,7 @@ function formatBookingDate(date) {
     return "Date unavailable";
   }
 
-  return parsedDate.toLocaleString("en-IN", {
+  return parsedDate.toLocaleString({
     dateStyle: "medium",
     timeStyle: "short",
     timeZone: "Asia/Kolkata",

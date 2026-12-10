@@ -130,7 +130,7 @@ export const getMyBookingHistory = async (userId) => {
   const sessions = await getMySessionsService(userId);
 
   return sessions.map((session) => ({
-    scheduledDate: session.scheduledDate,
+    scheduledDate: session.scheduledDate.toLocaleString(),
     durationInMinutes: session.durationInMinutes,
     sessionStatus: session.sessionStatus,
 
@@ -156,8 +156,8 @@ export const getMyBookingHistory = async (userId) => {
       pendingAmount: session.payment?.pendingAmount,
     },
 
-    actualStartTime: session.actualStartTime || null,
-    actualEndTime: session.actualEndTime || null,
+    actualStartTime: session.actualStartTime ? session.actualStartTime.toLocaleString() : null,
+    actualEndTime: session.actualEndTime ? session.actualEndTime.toLocaleString() : null,
   }));
 };
 
@@ -186,7 +186,7 @@ export const getMyFoodOrderHistory = async (userId) => {
     },
 
     notes: order.notes || "",
-    createdAt: order.createdAt,
+    createdAt: order.createdAt.toLocaleString(),
   }));
 };
 

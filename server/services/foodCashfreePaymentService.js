@@ -681,6 +681,7 @@ export const verifyFoodCashfreePaymentService = async (
               <h3 style="color: #c7ff39;">Payment Details</h3>
               <p><strong>Payment Method:</strong> Cashfree Online</p>
               <p><strong>Payment Status:</strong> Paid</p>
+              <p><strong>Notes:</strong> ${createdOrder?.notes || "None"}</p>
               <p><strong>Total Amount:</strong> ₹${createdOrder.totalAmount}</p>
 
               <p style="color: #c7ff39; font-weight: bold;">Thank you for ordering with GameZone!</p>
